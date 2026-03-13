@@ -4,14 +4,14 @@ import seaborn as sns
 from pandas.plotting import register_matplotlib_converters
 register_matplotlib_converters()
 
-# 1. Import data and set index to date column
+# data and set index to date column
 df = pd.read_csv(
     'fcc-forum-pageviews.csv',
     parse_dates=['date'],
     index_col='date'
 )
 
-# 2. Clean data - filter out top 2.5% and bottom 2.5%
+# To clean data - filter out top 2.5% and bottom 2.5%
 df = df[
     (df['value'] >= df['value'].quantile(0.025)) &
     (df['value'] <= df['value'].quantile(0.975))
